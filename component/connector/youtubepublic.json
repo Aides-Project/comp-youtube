@@ -1,0 +1,57 @@
+{
+  "connections": [{"id": "youtubepublic", "origin": "https://youtube.googleapis.com"}],
+  "operations": [{
+    "id": "search",
+    "name": "Search public videos on YouTube",
+    "aliases": ["搜索 YouTube 公开视频"],
+    "description": "Send the search terms and optional page token to YouTube. Each page uses project quota.",
+    "connection": "youtubepublic",
+    "execution": {
+      "adapter": "host", "version": 1, "capability": "service",
+      "action": "read", "profile": {"id": "youtubepublic"}
+    },
+    "effects": ["read", "outbound"],
+    "availability": ["view"],
+    "input": {
+      "type": "object", "additionalProperties": false,
+      "required": ["query"],
+      "properties": {
+        "query": {"type": "string", "minLength": 1, "maxLength": 160},
+        "pageToken": {"type": "string", "minLength": 1, "maxLength": 512}
+      }
+    },
+    "output": {
+      "type": "object", "additionalProperties": false,
+      "required": ["summary", "items"],
+      "properties": {
+        "summary": {
+          "type": "array", "minItems": 1, "maxItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["status"],
+            "properties": {
+              "status": {"type": "string", "enum": ["ok", "empty", "rateLimited", "restricted", "invalidPage", "unavailable", "timeout", "offline"]},
+              "retryAfter": {"type": "integer", "minimum": 0}
+            }
+          }
+        },
+        "items": {
+          "type": "array", "maxItems": 10,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["videoId", "title", "channelId", "channelTitle", "publishedAt", "url"],
+            "properties": {
+              "videoId": {"type": "string", "minLength": 11, "maxLength": 11},
+              "title": {"type": "string", "minLength": 1, "maxLength": 1024},
+              "channelId": {"type": "string", "minLength": 24, "maxLength": 24},
+              "channelTitle": {"type": "string", "minLength": 1, "maxLength": 512},
+              "publishedAt": {"type": "string", "format": "date-time"},
+              "url": {"type": "string", "maxLength": 64}
+            }
+          }
+        },
+        "nextPageToken": {"type": "string", "minLength": 1, "maxLength": 512}
+      }
+    }
+  }]
+}
