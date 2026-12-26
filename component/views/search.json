@@ -1,0 +1,49 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.search.name",
+  "accessibility": "@l10n:search.help",
+  "emptyState": "@l10n:search.empty",
+  "errorState": "@l10n:search.error",
+  "state": {"query": ""},
+  "dataSources": [],
+  "actions": [
+    {"id": "search", "operation": "search", "name": "@l10n:search.submit", "input": {"query": "$state.query"}},
+    {"id": "next", "operation": "search", "name": "@l10n:search.more", "input": {"query": "$state.query", "pageToken": "$result.nextPageToken"}}
+  ],
+  "layout": [
+    {"type": "binding", "title": "@l10n:connector.youtubepublic.name"},
+    {"type": "text", "text": "@l10n:search.help"},
+    {"type": "text", "text": "@l10n:search.terms"},
+    {"type": "text", "text": "@l10n:search.privacy"},
+    {"type": "search", "id": "query", "title": "@l10n:search.query", "required": true, "action": "search"},
+    {"type": "row", "children": [
+      {"type": "button", "action": "search", "title": "@l10n:search.submit"},
+      {"type": "button", "action": "next", "title": "@l10n:search.more"}
+    ]},
+    {"type": "result", "action": "search", "itemsKey": "summary",
+      "fields": ["status", "retryAfter"],
+      "columns": {"status": {"label": "@l10n:search.status"}, "retryAfter": {"label": "@l10n:search.retry"}}},
+    {"type": "result", "action": "next", "itemsKey": "summary",
+      "fields": ["status", "retryAfter"],
+      "columns": {"status": {"label": "@l10n:search.status"}, "retryAfter": {"label": "@l10n:search.retry"}}},
+    {"type": "result", "action": "search", "itemsKey": "items", "title": "@l10n:search.videos",
+      "fields": ["title", "channelTitle", "publishedAt", "videoId", "url"],
+      "columns": {
+        "title": {"label": "@l10n:search.title"},
+        "channelTitle": {"label": "@l10n:search.channel"},
+        "publishedAt": {"label": "@l10n:search.date", "format": "dateTime", "timeZone": "local"},
+        "videoId": {"label": "@l10n:search.video"},
+        "url": {"label": "@l10n:search.url", "format": "lines"}
+      }},
+    {"type": "result", "action": "next", "itemsKey": "items", "title": "@l10n:search.videos",
+      "fields": ["title", "channelTitle", "publishedAt", "videoId", "url"],
+      "columns": {
+        "title": {"label": "@l10n:search.title"},
+        "channelTitle": {"label": "@l10n:search.channel"},
+        "publishedAt": {"label": "@l10n:search.date", "format": "dateTime", "timeZone": "local"},
+        "videoId": {"label": "@l10n:search.video"},
+        "url": {"label": "@l10n:search.url", "format": "lines"}
+      }},
+    {"type": "text", "text": "@l10n:search.recovery"}
+  ]
+}
