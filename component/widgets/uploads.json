@@ -1,0 +1,77 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.uploads.name",
+  "accessibility": "@l10n:widget.uploads.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "format": "resource",
+        "title": "@l10n:field.resource",
+        "description": "@l10n:connector.youtube.resourceHint"
+      },
+      "channel": {
+        "type": "string",
+        "minLength": 24,
+        "maxLength": 24,
+        "title": "@l10n:field.channel",
+        "description": "@l10n:help.widget"
+      }
+    },
+    "required": [
+      "resource",
+      "channel"
+    ],
+    "additionalProperties": false
+  },
+  "target": "subscriptions",
+  "state": {},
+  "dataSources": [
+    {
+      "id": "uploads",
+      "operation": "uploads",
+      "name": "@l10n:op.uploads",
+      "input": {
+        "resource": "$state.resource",
+        "channel": "$state.channel"
+      }
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "list",
+      "source": "uploads",
+      "fields": [
+        "title",
+        "creator",
+        "time",
+        "url"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "creator": {
+          "label": "@l10n:field.creator"
+        },
+        "time": {
+          "label": "@l10n:field.time",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "url": {
+          "label": "@l10n:field.url",
+          "format": "lines"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.widget"
+    }
+  ]
+}

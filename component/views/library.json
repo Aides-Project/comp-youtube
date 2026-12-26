@@ -1,0 +1,580 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.library.name",
+  "accessibility": "@l10n:view.library.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "format": "resource",
+        "title": "@l10n:field.resource",
+        "description": "@l10n:connector.youtube.resourceHint"
+      }
+    },
+    "required": [
+      "resource"
+    ],
+    "additionalProperties": false
+  },
+  "chat": [
+    {
+      "mode": "entry"
+    }
+  ],
+  "state": {
+    "listPage": "",
+    "query": "",
+    "itemPage": "",
+    "newTitle": "",
+    "video": "",
+    "destination": ""
+  },
+  "dataSources": [
+    {
+      "id": "playlists",
+      "operation": "playlists",
+      "name": "@l10n:op.playlists",
+      "input": {
+        "resource": "$state.resource",
+        "page": "$state.listPage"
+      }
+    },
+    {
+      "id": "items",
+      "operation": "items",
+      "name": "@l10n:op.items",
+      "input": {
+        "resource": "$state.resource",
+        "query": "$state.query",
+        "page": "$state.itemPage"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "create",
+      "operation": "create",
+      "name": "@l10n:op.create",
+      "input": {
+        "resource": "$state.resource",
+        "title": "$state.newTitle"
+      }
+    },
+    {
+      "id": "preview",
+      "operation": "preview",
+      "name": "@l10n:op.preview",
+      "input": {
+        "resource": "$state.resource",
+        "playlist": "$row.playlist",
+        "video": "$state.video"
+      }
+    },
+    {
+      "id": "add",
+      "operation": "add",
+      "name": "@l10n:op.add",
+      "input": {
+        "resource": "$state.resource",
+        "playlist": "$row.playlist",
+        "video": "$state.video",
+        "duplicates": "$result.duplicates",
+        "preview": "$result.preview",
+        "visibility": "$result.visibility",
+        "revision": "$result.revision"
+      }
+    },
+    {
+      "id": "move",
+      "operation": "move",
+      "name": "@l10n:op.move",
+      "input": {
+        "resource": "$state.resource",
+        "playlist": "$row.playlist",
+        "item": "$row.item",
+        "version": "$row.version",
+        "position": "$row.position",
+        "video": "$row.video",
+        "visibility": "$data.items.visibility",
+        "revision": "$data.items.revision",
+        "destination": "$state.destination"
+      }
+    },
+    {
+      "id": "remove",
+      "operation": "remove",
+      "name": "@l10n:op.remove",
+      "input": {
+        "resource": "$state.resource",
+        "playlist": "$row.playlist",
+        "item": "$row.item",
+        "version": "$row.version",
+        "position": "$row.position",
+        "video": "$row.video",
+        "visibility": "$data.items.visibility",
+        "revision": "$data.items.revision"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:connector.youtube.name"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.page"
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:op.create",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:help.create"
+        },
+        {
+          "type": "input",
+          "id": "newTitle",
+          "title": "@l10n:field.newTitle"
+        },
+        {
+          "type": "button",
+          "action": "create",
+          "title": "@l10n:op.create"
+        },
+        {
+          "type": "result",
+          "action": "create",
+          "itemsKey": "items",
+          "title": "@l10n:receipt",
+          "fields": [
+            "title",
+            "visibility",
+            "time",
+            "playlist",
+            "url"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "visibility": {
+              "label": "@l10n:field.visibility"
+            },
+            "time": {
+              "label": "@l10n:field.time",
+              "format": "dateTime",
+              "timeZone": "local"
+            },
+            "playlist": {
+              "label": "@l10n:field.playlist"
+            },
+            "url": {
+              "label": "@l10n:field.url",
+              "format": "lines"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "search",
+      "id": "listPage",
+      "title": "@l10n:field.listPage"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.next"
+        },
+        {
+          "type": "text",
+          "source": "playlists",
+          "fields": [
+            "next"
+          ],
+          "columns": {
+            "next": {
+              "label": "@l10n:field.next"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.add"
+    },
+    {
+      "type": "table",
+      "source": "playlists",
+      "title": "@l10n:op.playlists",
+      "fields": [
+        "title",
+        "visibility",
+        "time",
+        "playlist",
+        "url"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "visibility": {
+          "label": "@l10n:field.visibility"
+        },
+        "time": {
+          "label": "@l10n:field.time",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "playlist": {
+          "label": "@l10n:field.playlist"
+        },
+        "url": {
+          "label": "@l10n:field.url",
+          "format": "lines"
+        }
+      },
+      "children": [
+        {
+          "type": "input",
+          "id": "video",
+          "title": "@l10n:field.video"
+        },
+        {
+          "type": "button",
+          "action": "preview",
+          "title": "@l10n:op.preview"
+        },
+        {
+          "type": "result",
+          "action": "preview",
+          "itemsKey": "items",
+          "title": "@l10n:op.preview",
+          "fields": [
+            "target",
+            "visibility",
+            "title",
+            "creator",
+            "video",
+            "privacy",
+            "duplicates",
+            "url"
+          ],
+          "columns": {
+            "target": {
+              "label": "@l10n:field.target"
+            },
+            "visibility": {
+              "label": "@l10n:field.visibility"
+            },
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "creator": {
+              "label": "@l10n:field.creator"
+            },
+            "video": {
+              "label": "@l10n:field.video"
+            },
+            "privacy": {
+              "label": "@l10n:field.privacy"
+            },
+            "duplicates": {
+              "label": "@l10n:field.duplicates"
+            },
+            "url": {
+              "label": "@l10n:field.url",
+              "format": "lines"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:help.order"
+        },
+        {
+          "type": "button",
+          "action": "add",
+          "title": "@l10n:op.add"
+        },
+        {
+          "type": "result",
+          "action": "add",
+          "itemsKey": "items",
+          "title": "@l10n:receipt",
+          "fields": [
+            "position",
+            "title",
+            "creator",
+            "time",
+            "url",
+            "video",
+            "item"
+          ],
+          "columns": {
+            "position": {
+              "label": "@l10n:field.position"
+            },
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "creator": {
+              "label": "@l10n:field.creator"
+            },
+            "time": {
+              "label": "@l10n:field.time",
+              "format": "dateTime",
+              "timeZone": "local"
+            },
+            "url": {
+              "label": "@l10n:field.url",
+              "format": "lines"
+            },
+            "video": {
+              "label": "@l10n:field.video"
+            },
+            "item": {
+              "label": "@l10n:field.item"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "search",
+      "id": "query",
+      "title": "@l10n:field.query"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.items"
+    },
+    {
+      "type": "search",
+      "id": "itemPage",
+      "title": "@l10n:field.itemPage"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.title"
+        },
+        {
+          "type": "text",
+          "source": "items",
+          "fields": [
+            "title"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:field.title"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.visibility"
+        },
+        {
+          "type": "text",
+          "source": "items",
+          "fields": [
+            "visibility"
+          ],
+          "columns": {
+            "visibility": {
+              "label": "@l10n:field.visibility"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.next"
+        },
+        {
+          "type": "text",
+          "source": "items",
+          "fields": [
+            "next"
+          ],
+          "columns": {
+            "next": {
+              "label": "@l10n:field.next"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "source": "items",
+      "title": "@l10n:op.items",
+      "fields": [
+        "position",
+        "title",
+        "creator",
+        "time",
+        "url",
+        "video",
+        "item"
+      ],
+      "columns": {
+        "position": {
+          "label": "@l10n:field.position"
+        },
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "creator": {
+          "label": "@l10n:field.creator"
+        },
+        "time": {
+          "label": "@l10n:field.time",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "url": {
+          "label": "@l10n:field.url",
+          "format": "lines"
+        },
+        "video": {
+          "label": "@l10n:field.video"
+        },
+        "item": {
+          "label": "@l10n:field.item"
+        }
+      },
+      "children": [
+        {
+          "type": "input",
+          "id": "destination",
+          "title": "@l10n:field.destination"
+        },
+        {
+          "type": "button",
+          "action": "move",
+          "title": "@l10n:op.move"
+        },
+        {
+          "type": "result",
+          "action": "move",
+          "itemsKey": "items",
+          "title": "@l10n:receipt",
+          "fields": [
+            "position",
+            "title",
+            "creator",
+            "time",
+            "url",
+            "video",
+            "item"
+          ],
+          "columns": {
+            "position": {
+              "label": "@l10n:field.position"
+            },
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "creator": {
+              "label": "@l10n:field.creator"
+            },
+            "time": {
+              "label": "@l10n:field.time",
+              "format": "dateTime",
+              "timeZone": "local"
+            },
+            "url": {
+              "label": "@l10n:field.url",
+              "format": "lines"
+            },
+            "video": {
+              "label": "@l10n:field.video"
+            },
+            "item": {
+              "label": "@l10n:field.item"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "remove",
+          "title": "@l10n:op.remove"
+        },
+        {
+          "type": "result",
+          "action": "remove",
+          "itemsKey": "items",
+          "title": "@l10n:receipt",
+          "fields": [
+            "position",
+            "title",
+            "creator",
+            "time",
+            "url",
+            "video",
+            "item"
+          ],
+          "columns": {
+            "position": {
+              "label": "@l10n:field.position"
+            },
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "creator": {
+              "label": "@l10n:field.creator"
+            },
+            "time": {
+              "label": "@l10n:field.time",
+              "format": "dateTime",
+              "timeZone": "local"
+            },
+            "url": {
+              "label": "@l10n:field.url",
+              "format": "lines"
+            },
+            "video": {
+              "label": "@l10n:field.video"
+            },
+            "item": {
+              "label": "@l10n:field.item"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:search.terms"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:search.privacy"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.access"
+    }
+  ]
+}
