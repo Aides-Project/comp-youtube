@@ -1,7 +1,7 @@
 {
   "connector.youtubepublic.name": "YouTube public search",
   "view.search.name": "Search YouTube",
-  "search.help": "Search sends your terms to YouTube. Each page uses project quota. Copy a link to open the original or a video ID to add it to a playlist.",
+  "search.help": "Search requires an approved YouTube project. Do not enter personal API keys. Each page sends your terms to YouTube and uses project quota. Copy a video link to open it or a video ID to add it to a playlist.",
   "search.terms": "Using this search means you agree to the YouTube Terms of Service at https://www.youtube.com/t/terms",
   "search.privacy": "Google Privacy Policy · https://policies.google.com/privacy",
   "search.empty": "Enter a topic or video title to start.",
@@ -17,7 +17,7 @@
   "search.date": "Published",
   "search.video": "Video ID",
   "search.url": "Copy YouTube link",
-  "search.recovery": "For restricted access, check the project key. If rateLimited, wait for quota to reset. For invalidPage, search again. For offline, timeout or unavailable, check the network and try later.",
+  "search.recovery": "For restricted access, ask the operator to check project approval. If rateLimited, wait for quota to reset. For invalidPage, search again. For offline, timeout or unavailable, check the network and try later.",
   "component.name": "YouTube",
   "component.description": "Find YouTube videos and organize ordinary playlists.",
   "connector.youtube.name": "YouTube channel",

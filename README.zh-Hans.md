@@ -16,7 +16,7 @@
 ## 开始使用 {#getting-started}
 
 1. 在目标领域启用组件。使用 YouTube 功能即表示同意 [YouTube 服务条款](https://www.youtube.com/t/terms)。请阅读 [Google 隐私政策](https://policies.google.com/privacy)及下方数据说明。
-2. 客户端项目管理方需在核准项目启用 YouTube Data API v3，并把搜索密钥限制到此 API。在连接中配置**YouTube 公开搜索**，仅授予 search。无需频道登录。不得索取其他项目密钥或切换项目绕过限额。
+2. **YouTube 公开搜索**需等主机核准官方组件和与频道 OAuth 共用的唯一 API 项目后才能使用。仅限获授权的运营方配置经审核且限定 YouTube Data API v3 的密钥。请勿自建个人项目、提供个人密钥或切换项目绕过限额。开放后绑定搜索连接，仅授予 search 权限，无需登录频道。
 3. 查看私人资源时，在账户中用独立的 YouTube OAuth 客户端登录。选对频道，从 [YouTube 高级设置](https://www.youtube.com/account_advanced)复制以 UC 开头的 24 位频道 ID。仅绑定自己的一个频道，在各页面选择该 ID，先授权读取。缺核准客户端时等待开通。请勿在对话中输入令牌。
 4. 添加小组件时，选择自己绑定的频道，并填入从订阅页复制的目标频道 ID。翻页时将下一页代码复制到对应输入框后刷新。切换频道或列表前清空上一次的代码。
 
