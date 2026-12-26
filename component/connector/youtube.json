@@ -221,6 +221,24 @@
             "type": "string",
             "minLength": 0,
             "maxLength": 512
+          },
+          "paging": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "next": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "next"
+              ]
+            }
           }
         },
         "required": [
