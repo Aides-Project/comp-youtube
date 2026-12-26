@@ -4,16 +4,26 @@
 
 ## Overview
 
-Find YouTube videos and organize ordinary playlists. Check the channel, audience and existing copies before adding each lesson. This local build requires approved service credentials. It does not confer access or publish a component.
+Plan a YouTube playlist in Chat using your own lesson names or numbers. You get an ordered outline to review. The Skill cannot look up videos or create a playlist.
+
+**YouTube access is unavailable pending approval.** Search, channel access, subscriptions, playlist reads and changes, and the uploads widget are unavailable. The following YouTube service instructions apply only after approval.
 
 ## Features
+
+**Plan a YouTube playlist** preserves the original lesson references, flags repeats and records your intended visibility. The plan is available in English and Simplified Chinese. It does not change who can see any playlist.
+
+### Service features pending approval
 
 - **Search YouTube** sends terms only when you submit a search. Each page returns up to ten videos with title, channel, publication time, video ID and an original link. Copy the link into your browser.
 - **YouTube subscriptions** shows subscriptions and uploads from your channel or a selected subscription. The optional **Recent YouTube uploads** widget shows up to four items from one live subscription. Open it to return to subscriptions.
 - **YouTube playlists** opens your ordinary playlists with IDs starting with PL. Create a private list, preview an addition, add one copy, move an item in a manually ordered list or remove one copy. Watch history and Watch Later are unavailable.
-- **Plan a YouTube playlist** helps arrange the user's lesson labels in English or Simplified Chinese. The Skill cannot inspect YouTube data or execute changes. Keep API results out of chat.
 
 ## Getting started
+
+1. In the intended Area, enable **Plan a YouTube playlist**. Start a new Chat and select the Skill and an available model approved for your text. No channel binding is needed.
+2. Enter your own lesson names or numbers, preferred order and intended visibility. Review the outline and any repeated lessons in Chat.
+
+### Setup only after approval
 
 1. Enable the component in the intended Area. By using YouTube features you agree to the [YouTube Terms of Service](https://www.youtube.com/t/terms). Read the [Google Privacy Policy](https://policies.google.com/privacy) and the data handling notes below.
 2. **YouTube public search** stays unavailable until the host has approved the official component and the one API project shared with channel OAuth. Only the authorized operator may provision its reviewed, Data API v3 restricted key. Do not create a personal project, supply your own key or switch projects to bypass quota. When available, bind the search connection with only the search permission. No channel login is required.
@@ -22,7 +32,11 @@ Find YouTube videos and organize ordinary playlists. Check the channel, audience
 
 ## Examples
 
-- Ask “Add the three selected lessons to my revision playlist.” Decide the order and audience. Create a private playlist or check an existing list by ID. Expand the row, enter a video ID from search and preview the title, destination visibility and existing copies. A plus after the count means more than one page. Skip unintended repeats. Approve each addition separately.
+Ask “Plan a private YouTube playlist for Practice, Basics, Practice. Put Basics first and flag repeats.” Check that Basics comes first and both Practice entries remain identifiable. Private is a suggestion in the plan.
+
+### Examples only after approval
+
+- In the playlist page, decide the order and audience. Create a private playlist or check an existing list by ID. Expand the row, enter a video ID from search and preview the title, destination visibility and existing copies. A plus after the count means more than one page. Skip unintended repeats. Approve each addition separately.
 - Paste the playlist ID into **Open playlist by ID** and press Return. After each change check the receipt and reload. Positions start at zero. Move the exact playlist item, even when videos repeat. Removing an item keeps the video and other copies.
 - If the network drops after a change, reopen YouTube and compare individual item IDs and order. Continue only with unresolved entries after a new preview. A stale revision, unavailable video, different channel or refused permission requires another check. Do not blindly resubmit.
 
@@ -32,6 +46,10 @@ Both devices need Aides 0.8.3 or later with ecosystem services v2 and native pre
 
 ## Permissions
 
+The planning Skill needs no YouTube grants. Use only your own lesson names or numbers. Keep API results, channel data and credentials out of Chat.
+
+### Separate permissions after approval
+
 - Public search uses only the restricted key. Separate Google OAuth requests `openid` and `youtube.readonly` to verify identity and read the selected channel. Request `youtube.force-ssl` additionally only for playlist management. That scope permits broader changes at Google. The host exposes only the four stated mutations, each after approval. Gmail and Drive grants are never reused.
 - The host sends queries, selected identifiers and approved changes to YouTube. A public list reveals the selection. Anyone with an unlisted link may share it. Existing audience settings are preserved. YouTube can change between preview and submission, so check the final result on the original site.
 - API results are for on-screen display. No media downloads, transcript scraping, model access, persistent API cache, indexing or background sync. Disconnect in Settings → Accounts to revoke access and clear the connection. Remove the widget and bindings to clear local selections. Also review [Google permissions](https://security.google.com/settings/security/permissions). Disconnect public search separately. The operator should revoke a compromised key in Google Cloud.
@@ -39,7 +57,7 @@ Both devices need Aides 0.8.3 or later with ecosystem services v2 and native pre
 
 ## Development
 
-Use Node.js 24.12 or newer and set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts from the [pinned tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). Validate ecosystem support with reviewed candidate tools separately until publication.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
