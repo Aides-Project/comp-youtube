@@ -12,7 +12,7 @@
 
 ### Security
 
-- Separate public search credentials from private channel OAuth. Playlist changes require additional permission and individual review.
+- Require one approved project for search and channel OAuth. Only the project operator may provision the restricted search key. Playlist changes require additional permission and individual review.
 
 ### Upgrade
 

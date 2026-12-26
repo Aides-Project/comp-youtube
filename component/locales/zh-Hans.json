@@ -1,7 +1,7 @@
 {
   "connector.youtubepublic.name": "YouTube 公开搜索",
   "view.search.name": "搜索 YouTube",
-  "search.help": "搜索词会发送给 YouTube，每页消耗项目配额。可复制链接打开原视频，或复制视频 ID 以添加到播放列表。",
+  "search.help": "搜索需要已核准的 YouTube 项目。请勿输入个人 API 密钥。每页搜索都会向 YouTube 发送搜索词并消耗项目配额。可复制链接打开原视频，或复制视频 ID 以添加到播放列表。",
   "search.terms": "使用搜索即表示你同意 YouTube 服务条款 https://www.youtube.com/t/terms",
   "search.privacy": "Google 隐私政策 · https://policies.google.com/privacy",
   "search.empty": "输入主题或视频标题开始搜索。",
@@ -17,7 +17,7 @@
   "search.date": "发布时间",
   "search.video": "视频 ID",
   "search.url": "复制 YouTube 链接",
-  "search.recovery": "ok 表示成功，empty 表示没有结果。restricted 请核对项目密钥，rateLimited 请等待配额恢复，invalidPage 请重新搜索。offline、timeout 或 unavailable 请检查网络后稍后重试。",
+  "search.recovery": "ok 表示成功，empty 表示没有结果。restricted 请联系运营方核对项目授权，rateLimited 请等待配额恢复，invalidPage 请重新搜索。offline、timeout 或 unavailable 请检查网络后稍后重试。",
   "component.name": "YouTube",
   "component.description": "搜索 YouTube 视频，整理普通播放列表。",
   "connector.youtube.name": "YouTube 频道",

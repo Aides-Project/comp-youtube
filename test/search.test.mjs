@@ -54,3 +54,14 @@ test('every page distinguishes empty results from refusal and offers original li
     assert.equal(results[1].columns.publishedAt.timeZone,'local')
   }
 })
+
+test('public search explains operator review without soliciting personal credentials', async () => {
+  for (const [locale, warning, recovery] of [
+    ['en', /Do not enter personal API keys/, /ask the operator/],
+    ['zh-Hans', /请勿输入个人 API 密钥/, /联系运营方/]
+  ]) {
+    const {default:messages} = await import(`../component/locales/${locale}.json`, {with:{type:'json'}})
+    assert.match(messages['search.help'], warning)
+    assert.match(messages['search.recovery'], recovery)
+  }
+})
