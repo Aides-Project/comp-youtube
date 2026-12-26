@@ -1,0 +1,253 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.subscriptions.name",
+  "accessibility": "@l10n:view.subscriptions.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "format": "resource",
+        "title": "@l10n:field.resource",
+        "description": "@l10n:connector.youtube.resourceHint"
+      }
+    },
+    "required": [
+      "resource"
+    ],
+    "additionalProperties": false
+  },
+  "chat": [
+    {
+      "mode": "entry"
+    }
+  ],
+  "state": {
+    "subPage": "",
+    "uploadPage": ""
+  },
+  "dataSources": [
+    {
+      "id": "subscriptions",
+      "operation": "subscriptions",
+      "name": "@l10n:op.subscriptions",
+      "input": {
+        "resource": "$state.resource",
+        "page": "$state.subPage"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "uploads",
+      "operation": "uploads",
+      "name": "@l10n:op.uploads",
+      "input": {
+        "resource": "$state.resource",
+        "channel": "$row.channel",
+        "page": "$state.uploadPage"
+      }
+    },
+    {
+      "id": "own",
+      "operation": "uploads",
+      "name": "@l10n:op.own",
+      "input": {
+        "resource": "$state.resource",
+        "channel": "$state.resource",
+        "page": "$state.uploadPage"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:connector.youtube.name"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.page"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.subs"
+    },
+    {
+      "type": "search",
+      "id": "subPage",
+      "title": "@l10n:field.subPage"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.next"
+        },
+        {
+          "type": "text",
+          "source": "subscriptions",
+          "fields": [
+            "next"
+          ],
+          "columns": {
+            "next": {
+              "label": "@l10n:field.next"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "input",
+      "id": "uploadPage",
+      "title": "@l10n:field.uploadPage"
+    },
+    {
+      "type": "button",
+      "action": "own",
+      "title": "@l10n:op.own"
+    },
+    {
+      "type": "result",
+      "action": "own",
+      "itemsKey": "items",
+      "title": "@l10n:op.own",
+      "fields": [
+        "title",
+        "creator",
+        "time",
+        "url",
+        "video"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "creator": {
+          "label": "@l10n:field.creator"
+        },
+        "time": {
+          "label": "@l10n:field.time",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "url": {
+          "label": "@l10n:field.url",
+          "format": "lines"
+        },
+        "video": {
+          "label": "@l10n:field.video"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "own",
+      "itemsKey": "paging",
+      "fields": [
+        "next"
+      ],
+      "columns": {
+        "next": {
+          "label": "@l10n:field.next"
+        }
+      }
+    },
+    {
+      "type": "table",
+      "source": "subscriptions",
+      "title": "@l10n:op.subscriptions",
+      "fields": [
+        "title",
+        "channel",
+        "time",
+        "url"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "channel": {
+          "label": "@l10n:field.channel"
+        },
+        "time": {
+          "label": "@l10n:field.time",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "url": {
+          "label": "@l10n:field.url",
+          "format": "lines"
+        }
+      },
+      "children": [
+        {
+          "type": "button",
+          "action": "uploads",
+          "title": "@l10n:op.uploads"
+        },
+        {
+          "type": "result",
+          "action": "uploads",
+          "itemsKey": "items",
+          "title": "@l10n:op.uploads",
+          "fields": [
+            "title",
+            "creator",
+            "time",
+            "url",
+            "video"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "creator": {
+              "label": "@l10n:field.creator"
+            },
+            "time": {
+              "label": "@l10n:field.time",
+              "format": "dateTime",
+              "timeZone": "local"
+            },
+            "url": {
+              "label": "@l10n:field.url",
+              "format": "lines"
+            },
+            "video": {
+              "label": "@l10n:field.video"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "uploads",
+          "itemsKey": "paging",
+          "fields": [
+            "next"
+          ],
+          "columns": {
+            "next": {
+              "label": "@l10n:field.next"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:search.terms"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:search.privacy"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.access"
+    }
+  ]
+}

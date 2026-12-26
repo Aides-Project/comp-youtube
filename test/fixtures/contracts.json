@@ -1,0 +1,779 @@
+[
+  {
+    "connector": "youtubepublic",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": "music theory"
+    },
+    "expect": "accept",
+    "output": {
+      "summary": [
+        {
+          "status": "ok"
+        }
+      ],
+      "items": [
+        {
+          "videoId": "Example0001",
+          "title": "Practice",
+          "channelId": "UC1234567890123456789012",
+          "channelTitle": "Lessons",
+          "publishedAt": "2025-09-01T10:00:00Z",
+          "url": "https://www.youtube.com/watch?v=Example0001"
+        }
+      ],
+      "nextPageToken": "CAoQAA"
+    }
+  },
+  {
+    "connector": "youtubepublic",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": "music theory",
+      "pageToken": "CAoQAA"
+    },
+    "expect": "accept",
+    "output": {
+      "summary": [
+        {
+          "status": "rateLimited",
+          "retryAfter": 60
+        }
+      ],
+      "items": []
+    }
+  },
+  {
+    "connector": "youtubepublic",
+    "operation": "search",
+    "caller": "agent",
+    "input": {
+      "query": "practice"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "youtubepublic",
+    "operation": "search",
+    "caller": "widget",
+    "input": {
+      "query": "practice"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "youtubepublic",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": "practice",
+      "key": "fixture"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "youtubepublic",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "subscriptions",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "youtube",
+    "operation": "subscriptions",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "subscriptions",
+    "input": {
+      "resource": "other"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "subscriptions",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "subscriptions",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "subscriptions",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "uploads",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "channel": "UCbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "youtube",
+    "operation": "uploads",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "channel": "UCbbbbbbbbbbbbbbbbbbbbbb",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "uploads",
+    "input": {
+      "resource": "other",
+      "channel": "UCbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "uploads",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "channel": "UCbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "youtube",
+    "operation": "uploads",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "channel": "UCbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "uploads",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "channel": "UCbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "uploads",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "channel": "UCbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "widget",
+    "expect": "accept",
+    "output": {
+      "source": "YouTube",
+      "items": [
+        {
+          "title": "Lecture",
+          "creator": "Class",
+          "url": "https://www.youtube.com/watch?v=lesson00001",
+          "time": "2026-01-01T00:00:00Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "youtube",
+    "operation": "uploads",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "channel": "UCbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "source": "YouTube",
+      "items": [
+        {
+          "title": "Lecture",
+          "creator": "Class",
+          "url": "https://www.youtube.com/watch?v=lesson00001",
+          "time": "2026-01-01T00:00:00Z",
+          "description": "private"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "youtube",
+    "operation": "playlists",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "youtube",
+    "operation": "playlists",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "playlists",
+    "input": {
+      "resource": "other"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "playlists",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "playlists",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "playlists",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "items",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "query": "PLstudy"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "youtube",
+    "operation": "items",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "query": "PLstudy",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "items",
+    "input": {
+      "resource": "other",
+      "query": "PLstudy"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "items",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "query": "PLstudy"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "items",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "query": "PLstudy"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "items",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "query": "PLstudy"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "preview",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "video": "lesson00001"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "youtube",
+    "operation": "preview",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "video": "lesson00001",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "preview",
+    "input": {
+      "resource": "other",
+      "playlist": "PLstudy",
+      "video": "lesson00001"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "preview",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "video": "lesson00001"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "preview",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "video": "lesson00001"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "preview",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "video": "lesson00001"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "create",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Study"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "youtube",
+    "operation": "create",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Study",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "create",
+    "input": {
+      "resource": "other",
+      "title": "Study"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "create",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Study"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "create",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Study"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "create",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "Study"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "add",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "preview": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "duplicates": "1",
+      "video": "lesson00001"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "youtube",
+    "operation": "add",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "preview": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "duplicates": "1",
+      "video": "lesson00001",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "add",
+    "input": {
+      "resource": "other",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "preview": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "duplicates": "1",
+      "video": "lesson00001"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "add",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "preview": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "duplicates": "1",
+      "video": "lesson00001"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "add",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "preview": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "duplicates": "1",
+      "video": "lesson00001"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "add",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "preview": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "duplicates": "1",
+      "video": "lesson00001"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "move",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "item": "two",
+      "video": "lesson00001",
+      "version": "v1",
+      "position": "1",
+      "destination": "0"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "youtube",
+    "operation": "move",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "item": "two",
+      "video": "lesson00001",
+      "version": "v1",
+      "position": "1",
+      "destination": "0",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "move",
+    "input": {
+      "resource": "other",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "item": "two",
+      "video": "lesson00001",
+      "version": "v1",
+      "position": "1",
+      "destination": "0"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "move",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "item": "two",
+      "video": "lesson00001",
+      "version": "v1",
+      "position": "1",
+      "destination": "0"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "move",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "item": "two",
+      "video": "lesson00001",
+      "version": "v1",
+      "position": "1",
+      "destination": "0"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "move",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "item": "two",
+      "video": "lesson00001",
+      "version": "v1",
+      "position": "1",
+      "destination": "0"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "remove",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "item": "two",
+      "video": "lesson00001",
+      "version": "v1",
+      "position": "1"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "youtube",
+    "operation": "remove",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "item": "two",
+      "video": "lesson00001",
+      "version": "v1",
+      "position": "1",
+      "endpoint": "https://invalid.example"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "remove",
+    "input": {
+      "resource": "other",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "item": "two",
+      "video": "lesson00001",
+      "version": "v1",
+      "position": "1"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "remove",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "item": "two",
+      "video": "lesson00001",
+      "version": "v1",
+      "position": "1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "remove",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "item": "two",
+      "video": "lesson00001",
+      "version": "v1",
+      "position": "1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "youtube",
+    "operation": "remove",
+    "input": {
+      "resource": "UCaaaaaaaaaaaaaaaaaaaaaa",
+      "playlist": "PLstudy",
+      "revision": "r1",
+      "visibility": "private",
+      "item": "two",
+      "video": "lesson00001",
+      "version": "v1",
+      "position": "1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  }
+]

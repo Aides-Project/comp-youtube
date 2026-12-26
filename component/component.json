@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "youtube",
+  "name": "YouTube",
+  "version": "1.0.0",
+  "minAidesVersion": "0.8.3",
+  "description": "Find YouTube videos and organize ordinary playlists.",
+  "license": "MIT",
+  "skills": [
+    {
+      "id": "youtube",
+      "name": "Plan a YouTube playlist",
+      "entry": "skills/youtube/SKILL.md",
+      "aliases": [
+        "整理复习列表",
+        "规划 YouTube 播放列表"
+      ],
+      "examples": [
+        "Add the three selected lessons to my revision playlist.",
+        "把选中的三节课加入复习列表。"
+      ]
+    }
+  ],
+  "keywords": [
+    "YouTube",
+    "videos",
+    "playlists",
+    "subscriptions",
+    "视频",
+    "播放列表",
+    "订阅",
+    "频道"
+  ],
+  "connectors": [
+    {
+      "id": "youtubepublic",
+      "name": "YouTube public search",
+      "entry": "connector/youtubepublic.json"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube channel",
+      "entry": "connector/youtube.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "search",
+      "name": "Search YouTube",
+      "entry": "views/search.json",
+      "requires": [
+        "connector:youtubepublic"
+      ]
+    },
+    {
+      "id": "subscriptions",
+      "name": "YouTube subscriptions",
+      "entry": "views/subscriptions.json",
+      "requires": [
+        "connector:youtube"
+      ]
+    },
+    {
+      "id": "library",
+      "name": "YouTube playlists",
+      "entry": "views/library.json",
+      "requires": [
+        "connector:youtube"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "uploads",
+      "name": "Recent YouTube uploads",
+      "entry": "widgets/uploads.json",
+      "requires": [
+        "connector:youtube"
+      ]
+    }
+  ]
+}
