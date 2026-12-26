@@ -4,7 +4,7 @@
   "name": "YouTube",
   "version": "1.0.0",
   "minAidesVersion": "0.8.3",
-  "description": "Find YouTube videos and organize ordinary playlists.",
+  "description": "Plan a YouTube playlist in Chat from your own lesson list. Search, subscriptions and playlist changes are unavailable pending approval.",
   "license": "MIT",
   "skills": [
     {
@@ -13,40 +13,42 @@
       "entry": "skills/youtube/SKILL.md",
       "aliases": [
         "整理复习列表",
-        "规划 YouTube 播放列表"
+        "规划 YouTube 播放列表",
+        "Plan a revision playlist",
+        "课程排序"
       ],
       "examples": [
-        "Add the three selected lessons to my revision playlist.",
-        "把选中的三节课加入复习列表。"
-      ]
+        "Plan a private YouTube playlist for Practice, Basics, Practice. Put Basics first and flag repeats.",
+        "给练习、基础、练习排一份私密的 YouTube 复习列表，基础在前，标出重复项。"
+      ],
+      "description": "Turn your own lesson labels or numbers into a YouTube playlist checklist with a proposed order, possible duplicates and intended visibility. No YouTube connection is needed."
     }
   ],
   "keywords": [
     "YouTube",
-    "videos",
-    "playlists",
-    "subscriptions",
-    "视频",
-    "播放列表",
-    "订阅",
-    "频道"
+    "lesson order",
+    "playlist planning",
+    "revision checklist",
+    "课程排序",
+    "播放列表规划",
+    "复习清单"
   ],
   "connectors": [
     {
       "id": "youtubepublic",
-      "name": "YouTube public search",
+      "name": "YouTube public search (pending approval)",
       "entry": "connector/youtubepublic.json"
     },
     {
       "id": "youtube",
-      "name": "YouTube channel",
+      "name": "YouTube channel (pending approval)",
       "entry": "connector/youtube.json"
     }
   ],
   "views": [
     {
       "id": "search",
-      "name": "Search YouTube",
+      "name": "Search YouTube (pending approval)",
       "entry": "views/search.json",
       "requires": [
         "connector:youtubepublic"
@@ -54,7 +56,7 @@
     },
     {
       "id": "subscriptions",
-      "name": "YouTube subscriptions",
+      "name": "YouTube subscriptions (pending approval)",
       "entry": "views/subscriptions.json",
       "requires": [
         "connector:youtube"
@@ -62,7 +64,7 @@
     },
     {
       "id": "library",
-      "name": "YouTube playlists",
+      "name": "YouTube playlists (pending approval)",
       "entry": "views/library.json",
       "requires": [
         "connector:youtube"
@@ -72,7 +74,7 @@
   "widgets": [
     {
       "id": "uploads",
-      "name": "Recent YouTube uploads",
+      "name": "Recent YouTube uploads (pending approval)",
       "entry": "widgets/uploads.json",
       "requires": [
         "connector:youtube"
