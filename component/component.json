@@ -3,7 +3,7 @@
   "id": "youtube",
   "name": "YouTube",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Plan a YouTube playlist in Chat from your own lesson list. Search, subscriptions and playlist changes are unavailable pending approval.",
   "license": "MIT",
   "skills": [
@@ -37,12 +37,12 @@
     {
       "id": "youtubepublic",
       "name": "YouTube public search (pending approval)",
-      "entry": "connector/youtubepublic.json"
+      "entry": "connectors/youtubepublic.json"
     },
     {
       "id": "youtube",
       "name": "YouTube channel (pending approval)",
-      "entry": "connector/youtube.json"
+      "entry": "connectors/youtube.json"
     }
   ],
   "views": [

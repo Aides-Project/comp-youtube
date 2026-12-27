@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import connector from '../component/connector/youtubepublic.json' with {type:'json'}
+import connector from '../component/connectors/youtubepublic.json' with {type:'json'}
 import page from '../component/views/search.json' with {type:'json'}
 
 test('public search has one dedicated View-only account read and no user-selected destination', () => {

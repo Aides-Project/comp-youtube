@@ -2,10 +2,10 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/youtube.json' with {type:'json'}
+import connector from '../component/connectors/youtube.json' with {type:'json'}
 
 test('YouTube credentials and dependencies stay separate', () => {
-  assert.equal(manifest.minAidesVersion, '0.8.3')
+  assert.equal(manifest.minAidesVersion, '0.8.6')
   assert.deepEqual(connector.connections, [{id:'youtube',origin:'https://youtube.googleapis.com'}])
   assert.deepEqual(manifest.views.map(view=>view.requires), [['connector:youtubepublic'],['connector:youtube'],['connector:youtube']])
   assert.equal(manifest.skills[0].requires, undefined)

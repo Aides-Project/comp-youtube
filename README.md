@@ -42,7 +42,7 @@ Ask “Plan a private YouTube playlist for Practice, Basics, Practice. Put Basic
 
 ## Requirements
 
-Both devices need Aides 0.8.3 or later with ecosystem services v2 and native presentation 4, plus network access. A YouTube account with a channel is required for private features. API calls consume [project quota](https://developers.google.com/youtube/data/guides/quota_and_compliance_audits). Stop and wait for reset when exhausted. There is no purchase flow. Production access requires project, app identity, OAuth verification, privacy review and applicable audit approval. These have not been verified for this build.
+Both devices need Aides 0.8.6 or later with ecosystem services v2 and native presentation 4, plus network access. A YouTube account with a channel is required for private features. API calls consume [project quota](https://developers.google.com/youtube/data/guides/quota_and_compliance_audits). Stop and wait for reset when exhausted. There is no purchase flow. Production access requires project, app identity, OAuth verification, privacy review and applicable audit approval. These have not been verified for this build.
 
 ## Permissions
 

@@ -42,7 +42,7 @@
 
 ## 使用条件 {#requirements}
 
-两端均需 Aides 0.8.3 或更高版本、生态服务 v2、原生展示 4 及网络。私人功能需要有频道的 YouTube 账户。请求消耗[项目配额](https://developers.google.com/youtube/data/guides/quota_and_compliance_audits)，耗尽时请等待重置。组件没有购买流程。正式接入所需的项目、应用身份、OAuth 验证、隐私审查及适用审计仍待核验。
+两端均需 Aides 0.8.6 或更高版本、生态服务 v2、原生展示 4 及网络。私人功能需要有频道的 YouTube 账户。请求消耗[项目配额](https://developers.google.com/youtube/data/guides/quota_and_compliance_audits)，耗尽时请等待重置。组件没有购买流程。正式接入所需的项目、应用身份、OAuth 验证、隐私审查及适用审计仍待核验。
 
 ## 权限 {#permissions}
 
