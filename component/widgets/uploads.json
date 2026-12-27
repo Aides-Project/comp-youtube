@@ -4,6 +4,45 @@
   "accessibility": "@l10n:widget.uploads.name",
   "emptyState": "@l10n:empty",
   "errorState": "@l10n:error",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.uploads.sample.fold.title",
+          "value": "@l10n:widget.uploads.sample.fold.time",
+          "detail": "@l10n:widget.uploads.sample.channel"
+        },
+        {
+          "title": "@l10n:widget.uploads.sample.glaze.title",
+          "value": "@l10n:widget.uploads.sample.glaze.time",
+          "detail": "@l10n:widget.uploads.sample.channel"
+        },
+        {
+          "title": "@l10n:widget.uploads.sample.shape.title",
+          "value": "@l10n:widget.uploads.sample.shape.time",
+          "detail": "@l10n:widget.uploads.sample.channel"
+        },
+        {
+          "title": "@l10n:widget.uploads.sample.mix.title",
+          "value": "@l10n:widget.uploads.sample.mix.time",
+          "detail": "@l10n:widget.uploads.sample.channel"
+        }
+      ]
+    }
+  },
   "configuration": {
     "type": "object",
     "properties": {

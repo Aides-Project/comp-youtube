@@ -12,6 +12,8 @@ Plan a YouTube playlist in Chat using your own lesson names or numbers. You get 
 
 **Plan a YouTube playlist** preserves the original lesson references, flags repeats and records your intended visibility. The plan is available in English and Simplified Chinese. It does not change who can see any playlist.
 
+In **Edit widgets**, preview **Recent YouTube uploads** in small (1×1), medium (2×1, default) or large (2×2). The example shows a fictional baking channel. Previewing it does not read your subscriptions or contact YouTube.
+
 ### Service features pending approval
 
 - **Search YouTube** sends terms only when you submit a search. Each page returns up to ten videos with title, channel, publication time, video ID and an original link. Copy the link into your browser.

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview three sizes of Recent YouTube uploads with fictional videos in English or Simplified Chinese. Live uploads still require service approval.
+
+### Upgrade
+
+- Update both devices to Aides 0.8.6 or later. Existing channel permissions stay unchanged.
+
 ## 1.0.0
 
 ### Added
